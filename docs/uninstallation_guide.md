@@ -6,6 +6,5 @@
 3) Restart Odoo service
 
 ## Notes
-- This module patches python function in-memory.
-- Restart is recommended after uninstall to ensure the patch is fully removed from all workers.
-
+- โมดูลนี้มีทั้ง patch ฝั่ง Python (in-memory) และ JS assets
+- Restart หลัง uninstall แนะนำอย่างยิ่ง เพื่อให้แน่ใจว่า patch ถูกนำออกจากทุก worker และ asset cache ถูก refresh แล้ว

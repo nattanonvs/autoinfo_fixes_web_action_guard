@@ -7,12 +7,12 @@
 4) Upgrade “AUTO INFO - Fixes: Web Action Guard”
 
 ## Change Log
+- 15.0.1.0.2 (2026-06-08)
+  - Add Clipboard Guard for error dialogs (avoid `NotAllowedError: Document is not focused`)
+  - Add backend asset bundle (`web.assets_backend`)
 - 15.0.1.0.1 (2026-06-07)
-  - Rename module to `autoinfo_fixes_web_action_guard`
   - Implement post_load + uninstall_hook to make patch reversible
-  - Add full docs structure
+  - Add docs structure
 
 ## Timeline
-- 2026-05: observed `KeyError: 'form'` in production (web clean_action)
-- 2026-06: refactor into standalone fix module with uninstall support
-
+- ดูรายละเอียดใน `docs/timeline_changelog.md`
