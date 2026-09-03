@@ -25,22 +25,23 @@ async function copyToClipboard(text, containerEl) {
     return ok;
 }
 
+function notifyClipboardFailure(component) {
+    component.env.services.notification.add(
+        component.env._t("Could not copy to clipboard. Please focus the browser tab and try again."),
+        { type: "warning" }
+    );
+}
+
 patch(ErrorDialog.prototype, "autoinfo_fixes_web_action_guard.ErrorDialog", {
     async onClickClipboard() {
         const text = `${this.props.name}\n${this.props.message}\n${this.props.traceback}`;
         try {
             const ok = await copyToClipboard(text, this.el);
             if (!ok) {
-                this.env.services.notification.add(
-                    this.env._t("Could not copy to clipboard. Please focus the browser tab and try again."),
-                    { type: "warning" }
-                );
+                notifyClipboardFailure(this);
             }
         } catch (error) {
-            this.env.services.notification.add(
-                this.env._t("Could not copy to clipboard. Please focus the browser tab and try again."),
-                { type: "warning" }
-            );
+            notifyClipboardFailure(this);
         }
     },
 });
@@ -52,17 +53,10 @@ patch(RPCErrorDialog.prototype, "autoinfo_fixes_web_action_guard.RPCErrorDialog"
         try {
             const ok = await copyToClipboard(text, this.el);
             if (!ok) {
-                this.env.services.notification.add(
-                    this.env._t("Could not copy to clipboard. Please focus the browser tab and try again."),
-                    { type: "warning" }
-                );
+                notifyClipboardFailure(this);
             }
         } catch (error) {
-            this.env.services.notification.add(
-                this.env._t("Could not copy to clipboard. Please focus the browser tab and try again."),
-                { type: "warning" }
-            );
+            notifyClipboardFailure(this);
         }
     },
 });
-

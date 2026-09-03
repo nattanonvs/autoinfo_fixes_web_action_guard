@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AUTO-INFO Fixes Web Action Guard">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c1d1d" />
+      <stop offset="100%" stop-color="#c62828" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#bg)" />
+  <path d="M256 88l122 52v89c0 92-54 150-122 195-68-45-122-103-122-195v-89l122-52z" fill="#fff" opacity="0.96"/>
+  <path d="M256 145l72 31v53c0 58-32 99-72 129-40-30-72-71-72-129v-53l72-31z" fill="#c62828"/>
+  <rect x="168" y="240" width="176" height="30" rx="15" fill="#fff"/>
+  <rect x="241" y="167" width="30" height="176" rx="15" fill="#fff"/>
+  <circle cx="382" cy="130" r="44" fill="#ffd54f"/>
+  <path d="M374 110h16v36h-16zM364 120h36v16h-36z" fill="#7c1d1d"/>
+</svg>

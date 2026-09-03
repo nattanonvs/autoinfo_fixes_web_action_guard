@@ -1,21 +1,31 @@
 # Usage Guide
 
-## General users
-- ไม่ต้องทำอะไรเพิ่มเติม
-- Action Guard จะทำงานอัตโนมัติเมื่อมี action dict ที่ผิดรูปแบบ
-- Clipboard Guard จะทำงานอัตโนมัติเมื่อผู้ใช้กดปุ่มคัดลอก error
+## General Users
+- ไม่ต้องตั้งค่าอะไรเพิ่ม โมดูลทำงานอัตโนมัติหลังติดตั้ง
+- เมื่อเกิด error dialog ผู้ใช้ยังสามารถใช้ปุ่มคัดลอกรายละเอียด error ได้ตามปกติ
+- หากระบบแจ้งให้ focus browser tab ก่อนคัดลอก ให้กลับมาที่แท็บ Odoo แล้วกดซ้ำ
 
-## Intermediate users (Power users)
-- กรณีต้องส่งปัญหาให้ทีม support:
-  1) เปิด error dialog
-  2) กด “Copy the full error to clipboard”
-  3) วาง (Paste) ใน ticket/แชทที่ใช้รายงานปัญหา
-- ถ้าแท็บไม่ได้ focus ระบบจะขึ้นแจ้งเตือนให้ focus แท็บก่อน แล้วกด copy ใหม่
+## Intermediate Users
+### Flow: ส่งรายละเอียดปัญหาให้ทีม support
+1. เปิด error dialog
+2. กด `Copy the full error to clipboard`
+3. วางข้อความลงใน ticket, email หรือแชทภายใน
+4. หาก copy ไม่สำเร็จ ให้ focus ที่แท็บ Odoo แล้วลองใหม่
+
+### Expected User Experience
+- ไม่เห็น UncaughtPromiseError ซ้อนใน browser console จากปุ่ม copy
+- หาก browser policy ไม่อนุญาต จะเห็นข้อความเตือนที่เข้าใจได้ง่ายกว่า
 
 ## Administrators
-- Action Guard
-  - ถ้า custom module ใด ๆ return action dict แบบ `type=form/tree/kanban` โมดูลนี้จะ convert เป็น `ir.actions.act_window` ก่อนให้ Odoo ประมวลผลต่อ
-- Clipboard Guard
-  - ป้องกัน error จาก Clipboard API ในบางกรณี (เช่นสลับไปอีกหน้าต่าง) เพื่อลด noise ใน console และช่วยให้ผู้ใช้ไม่สับสน
-- การหยุดใช้งานชั่วคราว
-  - วิธีที่ปลอดภัยที่สุด: Uninstall โมดูล แล้ว restart Odoo (สามารถติดตั้งกลับได้ภายหลัง)
+### Action Guard
+- ถ้า custom module ใด ๆ ส่ง action dict แบบ `type=form`, `type=tree`, หรือ `type=kanban`
+- โมดูลนี้จะแปลง action ดังกล่าวเป็น `ir.actions.act_window` ก่อนส่งต่อให้ Odoo Web ประมวลผล
+
+### Clipboard Guard
+- ลด error จาก `navigator.clipboard.writeText()` เมื่อ document ไม่อยู่ในสถานะ focus
+- fallback ไปที่ `document.execCommand("copy")` เพื่อพยายามคัดลอกต่อ
+- หากยังไม่สำเร็จ จะขึ้น notification แทนการปล่อย Promise error หลุดขึ้น console
+
+### Temporary Disable
+- วิธีที่ปลอดภัยที่สุดคือ uninstall โมดูล แล้ว restart Odoo
+- ดูขั้นตอนเต็มใน `docs/temporary_disable_guide.md`
